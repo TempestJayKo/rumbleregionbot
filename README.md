@@ -1,8 +1,8 @@
 # RUMBLE Region Bot 2.1.0
 
-The bot monitors regional totals while running. It calculates players outside rooms as total online minus players in rooms. When that remainder is odd for at least thirty seconds, confirmed by a newer API observation, it sends one possible-queue alert to channel `1578699927733665843`. The bot needs View Channel and Send Messages permissions there. `/rumbleplayers` includes the observed durations of these signals.
+The bot monitors regional totals while running. It calculates players outside rooms as total online minus players in rooms. `/rumbleplayers` includes the observed durations when that remainder is odd. Results are posted in response to the command.
 
-This is an estimate based on totals. Players outside rooms may be idle in the Gym. It cannot identify a player or their queue type. Website updates can delay alerts beyond thirty seconds. The timer resets when the outside-room count changes or source data becomes too old. Timers live in memory and restart with the bot. Monitoring uses the existing one-minute API cache.
+This is an estimate based on totals. Players outside rooms may be idle in the Gym. It cannot identify a player or their queue type. The timer resets when the outside-room count changes or source data becomes too old. Timers live in memory and restart with the bot. Monitoring uses the existing one-minute API cache.
 
 Run `/rumbleplayers` for all regions or `/rumbleplayers region:EU` for one region. Results show **Total online** and **In rooms**, including matches and Parks.
 

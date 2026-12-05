@@ -13,7 +13,6 @@ const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 const shutdown = new AbortController();
 const source = createRegionSource();
 const monitor = createQueueMonitor();
-const alertChannelId = '1578699927733665843';
 let monitorTimer;
 let monitoring = false;
 
@@ -22,21 +21,8 @@ async function checkQueues() {
   monitoring = true;
   try {
     monitor.observe(await source.getStats());
-    const alerts = monitor.alerts();
-    if (alerts.length === 0) return;
-    const channel = await client.channels.fetch(alertChannelId);
-    if (!channel?.isSendable() || channel.guildId !== guildId) throw new Error('Alert channel unavailable');
-    for (const alert of alerts) {
-      if (shutdown.signal.aborted) break;
-      // Mark before sending to avoid duplicate alerts after ambiguous send failures.
-      monitor.markAlerted(alert.code);
-      await channel.send({
-        content: `${describeWait(alert)}. The region has **${alert.players} online**, with **${alert.outsideRooms} outside rooms**. This is an estimate from regional totals.`,
-        allowedMentions: { parse: [] },
-      });
-    }
   } catch {
-    console.error('Could not refresh queue estimates or send a queue alert. Check the feed and channel permissions.');
+    console.error('Could not refresh queue estimates. Check the stats feed.');
   } finally {
     monitoring = false;
   }
